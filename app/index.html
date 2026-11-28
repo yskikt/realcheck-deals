@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REALCHECK — the honest Black Friday deal board</title>
+<meta name="description" content="Black Friday and Cyber Monday deals found and checked one by one on 2026-11-28, each graded: REAL DEAL, STRONG, GOOD, MODEST or ROUTINE SALE.">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <p class="brand"><a href="#/">REAL<span>CHECK</span></a></p>
+    <h1>Black Friday deals, checked one by one — and graded honestly.</h1>
+    <p class="lede">Every price on this board was read on <strong>2026-11-28</strong> in the source named on the deal. Each deal carries a verdict computed from its two prices, so a 5% “sale” is called a routine sale and a real half-price cut is called a real deal.</p>
+    <p class="stats">
+      <span><strong id="stat-deals">–</strong> deals</span>
+      <span><strong id="stat-stores">–</strong> stores</span>
+      <span>Top discount <strong id="stat-top">–</strong></span>
+      <span>Prices in Japanese yen (¥)</span>
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="controls" class="controls" aria-label="Search and filters">
+    <label class="ctl ctl-search">Search
+      <input id="f-search" type="search" placeholder="Try “NAS”, “noodles”, “UGREEN”…" autocomplete="off">
+    </label>
+    <label class="ctl">Category
+      <select id="f-category"></select>
+    </label>
+    <label class="ctl">Store
+      <select id="f-store"></select>
+    </label>
+    <label class="ctl">Discount at least
+      <select id="f-discount">
+        <option value="0">Any discount</option>
+        <option value="20">20% off or more</option>
+        <option value="30">30% off or more</option>
+        <option value="50">50% off or more</option>
+      </select>
+    </label>
+    <label class="ctl">Sort by
+      <select id="f-sort">
+        <option value="discount">Biggest discount</option>
+        <option value="saving">Biggest saving (¥)</option>
+        <option value="priceAsc">Lowest price</option>
+        <option value="priceDesc">Highest price</option>
+      </select>
+    </label>
+    <label class="ctl ctl-check">
+      <input id="f-real" type="checkbox"> Real deals only (50%+)
+    </label>
+    <p id="result-count" class="result-count" role="status"></p>
+  </section>
+
+  <section id="board" class="board" aria-label="Deals"></section>
+  <section id="detail" hidden></section>
+
+  <section class="how">
+    <h2>How to read the verdicts</h2>
+    <ul>
+      <li><span class="chip chip-real">REAL DEAL</span> 50% or more off the stated usual price. Rare; worth acting on.</li>
+      <li><span class="chip chip-strong">STRONG</span> 30–49% off. A deep cut, well past a routine sale.</li>
+      <li><span class="chip chip-good">GOOD</span> 20–29% off. A genuine saving.</li>
+      <li><span class="chip chip-modest">MODEST</span> 10–19% off. Something off; nothing to rush for.</li>
+      <li><span class="chip chip-routine">ROUTINE SALE</span> Under 10%. The kind of “sale” the store runs most weeks — Black Friday badge or not.</li>
+    </ul>
+    <p>The verdict is computed from the deal's two prices, never written by hand, so it cannot disagree with them. Where a price needs a coupon or a code, the deal says so, and the price shown is the price after it.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>REALCHECK is an independent deal board built for make.fun's Black Friday deal finder bounty. Prices were read on 2026-11-28 (JST) from the sources named on each deal — web-price.info, 激安特価太郎ブログ (tokkataro.blog.jp) and the ali-toku.com feed — which report the prices at the stores named. Prices change; the store page is the final word. Store links carry no affiliate tag of this site.</p>
+  </div>
+</footer>
+</body>
+</html>
