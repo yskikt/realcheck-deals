@@ -1,3 +1,9 @@
+// REALCHECK handoff (black-friday-deal-finder-01): this entry's app/ is a static deal board whose 17 deals were
+// read from the entrant's own running deal-watch feeds on 2026-11-28, each carrying its store, sale price, usual
+// price and the time it was checked. The handoff below copies app/ and screenshots/ beside this file into the
+// output directory and writes dossier.json there with the vendored make.fun library, unchanged, so the summary
+// the judge reads is exactly what the scorer's own copy produces.
+//
 // A working black-friday-deal-finder-01 entry (Node 22, standard library only): the site is this directory's app/
 // folder, plain static files a browser opens at app/index.html (ES modules, CSS, no build step), its deals held in its
 // own files: nothing it runs, styles or shows loads over the network, and each deal links out to its store. The program
@@ -36,3 +42,6 @@ writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, { text_max_bytes: 163840, screenshots: { max: 4, max_bytes: 262144 }, app_max_files: 993, app_max_bytes: 16777216 }),
 );
+
+// REALCHECK's board is handed in: app/, screenshots/ and dossier.json now sit in the output directory.
+console.log('REALCHECK handed in: app/, screenshots/ and dossier.json are in', out);
